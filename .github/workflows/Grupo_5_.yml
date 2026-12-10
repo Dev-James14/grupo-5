@@ -10,6 +10,7 @@ jobs:
             region : latinoameria
             country: Peru
             developers: grupo_5
+            DESPEDIDA: true
         
         runs-on: ubuntu-latest
         #aqui se inicia los pasos de los jobs o trabajo
@@ -23,11 +24,22 @@ jobs:
                    echo "la region utilizada es: ${{env.region}}"
                    echo "el pais es: ${{env.country}}"
                    echo "El equipo de desarrollo es ${{env.developers}}"
-                 
 
             - name: "Variables del entorno del Github Actions"  
               run: |
                    echo "Nombre del repositorio: ${{ github.repository }}"
                    echo "Propietario: ${{ github.repository_owner }}"
-                   echo "Usuario que ejecuto: ${{ github.actor }}"              
-            
+                   echo "Usuario que ejecuto: ${{ github.actor }}" 
+                   
+            - name: Con Despedida
+              if: ${{ env.DESPEDIDA == 'true' }}
+              run: |
+                echo "Hola, bienvenido a GitHub Actions"
+                echo "Hasta pronto, gracias por participar."
+    
+            - name: Sin despedida
+              if: ${{ env.DESPEDIDA == 'false' }}
+              run: |
+                echo "Hola, bienvenido a GitHub Actions"
+                echo "Este mensaje no se imprimirá."         
+
