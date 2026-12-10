@@ -24,7 +24,10 @@ jobs:
                    echo "el pais es: ${{env.country}}"
                    echo "El equipo de desarrollo es ${{env.developers}}"
                  
+
+            - name: "Variables del entorno del Github Actions"  
+              run: |
                    echo "Nombre del repositorio: ${{ github.repository }}"
                    echo "Propietario: ${{ github.repository_owner }}"
-                   echo "Usuario que ejecuto: ${{ github.actor }}"
-                   
+                   echo "Usuario que ejecuto: ${{ github.actor }}"              
+            
