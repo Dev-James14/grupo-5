@@ -23,4 +23,8 @@ jobs:
                    echo "la region utilizada es: ${{env.region}}"
                    echo "el pais es: ${{env.country}}"
                    echo "El equipo de desarrollo es ${{env.developers}}"
+                 
+                   echo "Nombre del repositorio: ${{ github.repository }}"
+                   echo "Propietario: ${{ github.repository_owner }}"
+                   echo "Usuario que ejecuto: ${{ github.actor }}"
                    
