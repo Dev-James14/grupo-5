@@ -1,0 +1,26 @@
+name: grupo_5
+on: 
+    push:
+        branches: ["main"]
+    workflow_dispatch: 
+jobs:
+    build:
+        env:
+            platform: aws
+            region : latinoameria
+            country: Peru
+            developers: grupo_5
+        
+        runs-on: ubuntu-latest
+        #aqui se inicia los pasos de los jobs o trabajo
+        steps:
+            - name: "Prueba de mensajes"
+              run: echo "Hola Grupo 5"
+              
+            - name: "Variables creada en el workflow"
+              run: | 
+                   echo "la plataforma utilizada es: ${{env.platform}}"
+                   echo "la region utilizada es: ${{env.region}}"
+                   echo "el pais es: ${{env.country}}"
+                   echo "El equipo de desarrollo es ${{env.developers}}"
+                   
